@@ -8,10 +8,10 @@
   <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
   <script src="/_sdk/element_sdk.js"></script>
   <script src="/_sdk/data_sdk.js"></script>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&amp;family=Playfair+Display:wght@700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet">
   <style>
 * { box-sizing: border-box; margin: 0; padding: 0; }
-html, body { height: 100%; font-family: 'DM Sans', sans-serif; }
+html, body { height: 100%; font-family: 'Nunito', sans-serif; }
 
 .app-wrapper {
   height: 100%;
@@ -40,7 +40,7 @@ html, body { height: 100%; font-family: 'DM Sans', sans-serif; }
   align-items: center;
   gap: 0.75rem;
   margin-bottom: 1rem;
-  font-family: 'Playfair Display', serif;
+  font-family: 'Nunito', sans-serif;
   font-size: 1.25rem;
   font-weight: 800;
   color: var(--text-color);
@@ -62,6 +62,35 @@ html, body { height: 100%; font-family: 'DM Sans', sans-serif; }
   border: 1px solid rgba(255,255,255,0.05);
 }
 .menu-card:hover { transform: translateY(-4px); box-shadow: 0 10px 30px rgba(209,31,42,0.22); }
+
+.menu-media {
+  height: 96px;
+  background: rgba(255,255,255,0.03);
+}
+
+.menu-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.brand-logo {
+  width: 56px;
+  height: 56px;
+  border-radius: 12px;
+  object-fit: cover;
+  border: 1px solid rgba(255,255,255,0.15);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+}
+
+.brand-logo-sm {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  object-fit: cover;
+  border: 1px solid rgba(255,255,255,0.15);
+}
 
 .add-btn {
   background: var(--primary-color);
@@ -126,17 +155,15 @@ html, body { height: 100%; font-family: 'DM Sans', sans-serif; }
   <div class="app-wrapper" id="app"><!-- TELA INICIAL -->
    <div id="screen-welcome" class="screen active">
     <div class="hero-gradient flex flex-col items-center justify-center h-full text-center px-6">
-     <div class="mb-6" style="font-size:64px;">
-        🥩
-     </div>
-       <h1 id="el-restaurant-name" class="text-4xl md:text-5xl font-extrabold mb-4" style="font-family:'Playfair Display',serif; color:var(--primary-color);">Black Angus Hamburgueria</h1>
+     <img src="assets/logo-black-angus.jpg" alt="Logo Black Angus" class="brand-logo mb-6">
+      <h1 id="el-restaurant-name" class="text-4xl md:text-5xl font-extrabold mb-4" style="font-family:'Nunito',sans-serif; letter-spacing:-0.03em; color:var(--primary-color);">Black Angus Hamburgueria</h1>
      <p id="el-welcome-msg" class="text-xl md:text-2xl opacity-80 mb-10 max-w-md">Bem-vindo! Faça seu pedido</p><button onclick="showScreen('screen-menu')" class="checkout-btn text-white text-xl font-bold px-12 py-5 rounded-2xl flex items-center gap-3"> <i data-lucide="utensils" style="width:28px;height:28px;"></i> Iniciar Pedido </button>
      <p id="el-footer-welcome" class="mt-10 opacity-40 text-sm">Obrigado pela preferência!</p>
     </div>
    </div><!-- TELA DO CARDÁPIO -->
    <div id="screen-menu" class="screen"><!-- Header -->
     <header class="flex items-center justify-between px-5 py-4 border-b" style="border-color:rgba(255,255,255,0.08); background:var(--surface-color);"><button onclick="showScreen('screen-welcome')" class="opacity-60 hover:opacity-100 transition"> <i data-lucide="arrow-left" style="width:24px;height:24px;"></i> </button>
-      <h2 id="el-restaurant-header" class="font-bold text-lg" style="font-family:'Playfair Display',serif;">Black Angus Hamburgueria</h2><button onclick="showScreen('screen-cart')" class="relative"> <i data-lucide="shopping-bag" style="width:24px;height:24px;"></i> <span id="cart-badge" class="absolute -top-2 -right-2 text-xs font-bold rounded-full w-5 h-5 flex items-center justify-center text-white" style="background:var(--primary-color); display:none;">0</span> </button>
+      <h2 id="el-restaurant-header" class="font-bold text-lg flex items-center gap-2" style="font-family:'Nunito',sans-serif;"><img src="assets/logo-black-angus.jpg" alt="Logo" class="brand-logo-sm">Black Angus Hamburgueria</h2><button onclick="showScreen('screen-cart')" class="relative"> <i data-lucide="shopping-bag" style="width:24px;height:24px;"></i> <span id="cart-badge" class="absolute -top-2 -right-2 text-xs font-bold rounded-full w-5 h-5 flex items-center justify-center text-white" style="background:var(--primary-color); display:none;">0</span> </button>
     </header><!-- Categorias -->
         <div class="px-4 py-3 text-sm opacity-70" style="background:var(--surface-color);">Escolha sua refeição nas seções abaixo.</div><!-- Grid de itens -->
     <main class="flex-1 overflow-auto px-4 py-4">
@@ -145,7 +172,7 @@ html, body { height: 100%; font-family: 'DM Sans', sans-serif; }
    </div><!-- TELA DO CARRINHO -->
    <div id="screen-cart" class="screen">
     <header class="flex items-center justify-between px-5 py-4 border-b" style="border-color:rgba(255,255,255,0.08); background:var(--surface-color);"><button onclick="showScreen('screen-menu')" class="opacity-60 hover:opacity-100 transition"> <i data-lucide="arrow-left" style="width:24px;height:24px;"></i> </button>
-     <h2 class="font-bold text-lg">Seu Pedido</h2>
+     <h2 class="font-bold text-lg flex items-center gap-2"><img src="assets/logo-black-angus.jpg" alt="Logo" class="brand-logo-sm">Seu Pedido</h2>
      <div style="width:24px;"></div>
     </header>
     <main class="flex-1 overflow-auto px-5 py-4" id="cart-items-container">
@@ -161,7 +188,7 @@ html, body { height: 100%; font-family: 'DM Sans', sans-serif; }
    </div><!-- TELA DE CHECKOUT -->
    <div id="screen-checkout" class="screen">
     <header class="flex items-center justify-between px-5 py-4 border-b" style="border-color:rgba(255,255,255,0.08); background:var(--surface-color);"><button onclick="showScreen('screen-cart')" class="opacity-60 hover:opacity-100 transition"> <i data-lucide="arrow-left" style="width:24px;height:24px;"></i> </button>
-      <h2 class="font-bold text-lg">Black Angus Hamburgueria</h2>
+      <h2 class="font-bold text-lg flex items-center gap-2" style="font-family:'Nunito',sans-serif;"><img src="assets/logo-black-angus.jpg" alt="Logo" class="brand-logo-sm">Black Angus Hamburgueria</h2>
      <div style="width:24px;"></div>
     </header>
     <main class="flex-1 overflow-auto px-5 py-6 flex flex-col items-center">
@@ -175,9 +202,10 @@ html, body { height: 100%; font-family: 'DM Sans', sans-serif; }
    <div id="screen-success" class="screen">
     <div class="flex flex-col items-center justify-center h-full text-center px-6">
      <div class="order-success">
+    <img src="assets/logo-black-angus.jpg" alt="Logo Black Angus" class="brand-logo mb-4 mx-auto">
       <div class="w-24 h-24 rounded-full flex items-center justify-center mb-6 mx-auto" style="background:rgba(46,204,113,0.15);"><i data-lucide="check" style="width:48px;height:48px;color:#2ecc71;"></i>
       </div>
-      <h2 class="text-3xl font-extrabold mb-2" style="font-family:'Playfair Display',serif;">Pedido Enviado!</h2>
+      <h2 class="text-3xl font-extrabold mb-2" style="font-family:'Nunito',sans-serif;">Pedido Enviado!</h2>
       <p id="success-order-id" class="text-lg opacity-60 mb-2"></p>
       <p id="success-name" class="opacity-50 mb-8"></p>
       <div class="flex items-center gap-2 justify-center mb-10">
@@ -191,23 +219,156 @@ html, body { height: 100%; font-family: 'DM Sans', sans-serif; }
   <script>
 // ===== MENU DATA =====
 const MENU = [
-  { id:'cd1', cat:'Combo do dia', name:'Combo Angus Clássico', desc:'Hambúrguer 180g, fritas e refrigerante', price:39.90, emoji:'🔥' },
-  { id:'cd2', cat:'Combo do dia', name:'Combo Angus Bacon', desc:'Hambúrguer especial, fritas e bebida 350ml', price:44.90, emoji:'🥓' },
-  { id:'hb1', cat:'Hamburgueres', name:'Black Angus Smash', desc:'Duplo smash, cheddar e molho da casa', price:32.90, emoji:'🍔' },
-  { id:'hb2', cat:'Hamburgueres', name:'Bacon Supreme', desc:'Blend bovino, bacon crocante e cebola caramelizada', price:36.90, emoji:'🥓' },
-  { id:'hb3', cat:'Hamburgueres', name:'Chicken Crunch', desc:'Frango crocante, alface e maionese defumada', price:31.90, emoji:'🍗' },
-  { id:'cb1', cat:'Combos', name:'Combo Black Angus', desc:'Hambúrguer, fritas e bebida', price:48.90, emoji:'🍟' },
-  { id:'cb2', cat:'Combos', name:'Combo Duplo Red', desc:'Dois burgers, anéis de cebola e refrigerante', price:56.90, emoji:'🧾' },
-  { id:'pe1', cat:'Pratos executivos', name:'Bife Angus Executivo', desc:'Arroz, feijão, salada e fritas', price:42.90, emoji:'🍽️' },
-  { id:'pe2', cat:'Pratos executivos', name:'Frango Grelhado', desc:'Purê, legumes salteados e arroz', price:38.90, emoji:'🥘' },
-  { id:'be1', cat:'Bebidas', name:'Refrigerante', desc:'Lata 350ml', price:8.90, emoji:'🥤' },
-  { id:'be2', cat:'Bebidas', name:'Suco Natural', desc:'Laranja, limão ou maracujá', price:12.90, emoji:'🍊' },
-  { id:'be3', cat:'Bebidas', name:'Água Mineral', desc:'500ml com ou sem gás', price:5.90, emoji:'💧' },
-  { id:'so1', cat:'Sobremesas', name:'Brownie', desc:'Chocolate intenso com sorvete', price:19.90, emoji:'🍫' },
-  { id:'so2', cat:'Sobremesas', name:'Petit Gâteau', desc:'Chocolate quente e sorvete de baunilha', price:24.90, emoji:'🍮' },
+  // Combo do dia / destaques
+  { id:'cd1', cat:'Combo do dia', name:'O Mais Barato da Black', desc:'Arroz, vinagrete, farofa e linguiça toscana grelhada', price:29.99, emoji:'🔥' },
+  { id:'cd2', cat:'Combo do dia', name:'Strogonoff de Frango Combo', desc:'Arroz, mix de salada e batata frita ou palha', price:29.99, emoji:'🍛' },
+  { id:'cd3', cat:'Combo do dia', name:'Filé de Peito de Frango', desc:'Filé de peito, arroz, feijão e batata frita', price:29.99, emoji:'🍗' },
+  { id:'cd4', cat:'Combo do dia', name:'Picadinho de Carne Combo', desc:'Arroz, feijão, mix de salada e batata frita', price:29.99, emoji:'🥩' },
+
+  // Pratos executivos
+  { id:'pe1', cat:'Pratos executivos', name:'Ancho Black Angus', desc:'Arroz soltinho, vinagrete, farofa e ancho', price:40.00, emoji:'🍽️' },
+  { id:'pe2', cat:'Pratos executivos', name:'Feijoada da Black', desc:'Disponível todos os dias', price:34.99, emoji:'🍲' },
+  { id:'pe3', cat:'Pratos executivos', name:'Bife a Cavalo', desc:'Arroz soltinho, mix de salada e batata frita', price:34.99, emoji:'🍳' },
+  { id:'pe4', cat:'Pratos executivos', name:'Parmegiana de Carne', desc:'Arroz soltinho, batata frita e salada', price:34.99, emoji:'🧀' },
+  { id:'pe5', cat:'Pratos executivos', name:'Strogonoff de Carne', desc:'Arroz soltinho, batata frita ou palha', price:34.99, emoji:'🍛' },
+  { id:'pe6', cat:'Pratos executivos', name:'Picanha Fatiada da Black', desc:'Arroz soltinho, vinagrete, farofa e picanha grelhada', price:40.00, emoji:'🥩' },
+  { id:'pe7', cat:'Pratos executivos', name:'Bife Acebolado', desc:'Arroz soltinho, bife acebolado e purê de batata', price:40.00, emoji:'🧅' },
+
+  // Entradas
+  { id:'en1', cat:'Entradas', name:'Croqueta', desc:'Delicioso bolinho de cupim desfiado', price:38.00, emoji:'🥟' },
+  { id:'en2', cat:'Entradas', name:'Coxinha sem Massa', desc:'Coxinha de frango assada e super recheada', price:35.00, emoji:'🍗' },
+  { id:'en3', cat:'Entradas', name:'Bacon Empanado', desc:'Porção crocante com molho da casa', price:30.00, emoji:'🥓' },
+  { id:'en4', cat:'Entradas', name:'Batata Bacon e Cheddar', desc:'Porção especial da casa', price:35.00, emoji:'🍟' },
+  { id:'en5', cat:'Entradas', name:'Batata com Carne', desc:'Batata coberta com carne desfiada', price:45.00, emoji:'🍖' },
+  { id:'en6', cat:'Entradas', name:'Batata Rústica', desc:'Batata rústica crocante', price:30.00, emoji:'🥔' },
+  { id:'en7', cat:'Entradas', name:'Batata Frita Grande', desc:'Acompanha molho barbecue', price:30.00, emoji:'🍟' },
+  { id:'en8', cat:'Entradas', name:'Onion Rings', desc:'Anéis de cebola empanados', price:30.00, emoji:'🧅' },
+
+  // Hamburgueres
+  { id:'hb1', cat:'Hamburgueres', name:'Prime Black', desc:'Pão, blend 160g, queijo e molho especial', price:40.00, emoji:'🍔' },
+  { id:'hb2', cat:'Hamburgueres', name:'Argentino', desc:'Pão brioche, blend 160g e sabor marcante', price:35.00, emoji:'🍔' },
+  { id:'hb3', cat:'Hamburgueres', name:'Português', desc:'Pão brioche, blend 160g e queijo', price:30.00, emoji:'🍔' },
+  { id:'hb4', cat:'Hamburgueres', name:'Brasilian Burger', desc:'Pão brioche, blend 160g e ingredientes brasileiros', price:37.00, emoji:'🍔' },
+  { id:'hb5', cat:'Hamburgueres', name:'Australiano', desc:'Pão brioche e blend 160g com sabor da casa', price:50.00, emoji:'🍔' },
+  { id:'hb6', cat:'Hamburgueres', name:'Americano', desc:'Blend 160g, queijo cheddar e bacon crocante', price:35.00, emoji:'🍔' },
+  { id:'hb7', cat:'Hamburgueres', name:'Panelinha de Cheddar', desc:'Pão brioche, blend 160g e queijo colônia', price:45.00, emoji:'🫕' },
+  { id:'hb8', cat:'Hamburgueres', name:'Black Champion', desc:'Blend 160g angus, queijo e molho especial', price:35.00, emoji:'🏆' },
+  { id:'hb9', cat:'Hamburgueres', name:'Grego', desc:'Pão de brioche, blend 160g e sabores gregos', price:30.00, emoji:'🍔' },
+  { id:'hb10', cat:'Hamburgueres', name:'Canadense', desc:'Pão brioche, blend 160g e cheddar', price:35.00, emoji:'🍔' },
+  { id:'hb11', cat:'Hamburgueres', name:'Espanhol', desc:'Pão brioche, blend 160g, cheddar e bacon', price:35.00, emoji:'🍔' },
+  { id:'hb12', cat:'Hamburgueres', name:'Black IPA', desc:'Blend 160g no pão brioche', price:43.00, emoji:'🍔' },
+  { id:'hb13', cat:'Hamburgueres', name:'Alemão', desc:'Pão brioche, blend 160g e sabores germânicos', price:37.00, emoji:'🍔' },
+
+  // Combos
+  { id:'cb1', cat:'Combos', name:'Combo Australiano', desc:'Pão australiano, duplo blend 160g, queijo cheddar e cebola', price:35.99, emoji:'🍔' },
+  { id:'cb2', cat:'Combos', name:'Combo Australiano + Batata + Refri', desc:'Combo especial do dia', price:35.99, emoji:'🥤' },
+  { id:'cb3', cat:'Combos', name:'Panelao de Cheddar Combo', desc:'Burger + batata + refrigerante', price:40.00, emoji:'🍟' },
+  { id:'cb4', cat:'Combos', name:'Brasilian Combo', desc:'Burger + batata + refrigerante', price:48.00, emoji:'🍟' },
+  { id:'cb5', cat:'Combos', name:'Combo Black IPA', desc:'Burger + batata + refrigerante', price:54.00, emoji:'🍟' },
+  { id:'cb6', cat:'Combos', name:'Black Champion Combo', desc:'Pão prime, blend 160g, champignon caramelizado e refri', price:40.00, emoji:'🍟' },
+  { id:'cb7', cat:'Combos', name:'Combo do Chileno', desc:'Burger + batata + refrigerante', price:55.00, emoji:'🍟' },
+  { id:'cb8', cat:'Combos', name:'Combo Grego Frango', desc:'Burger + batata + refrigerante', price:46.00, emoji:'🍟' },
+  { id:'cb9', cat:'Combos', name:'Combo Espanhol', desc:'Burger + batata + refrigerante', price:45.00, emoji:'🍟' },
+  { id:'cb10', cat:'Combos', name:'Combo Australiano #', desc:'Burger + batata + refrigerante', price:60.00, emoji:'🍟' },
+  { id:'cb11', cat:'Combos', name:'Combo Alemão', desc:'Burger + batata + refrigerante', price:68.00, emoji:'🍟' },
+  { id:'cb12', cat:'Combos', name:'Combo Canadense', desc:'Burger + batata + refrigerante', price:45.00, emoji:'🍟' },
+  { id:'cb13', cat:'Combos', name:'Combo Português', desc:'Burger + batata + refrigerante', price:46.00, emoji:'🍟' },
+
+  // Kids
+  { id:'kd1', cat:'Kids', name:'Combo Burger Kids', desc:'Burger pão brioche, queijo, mussarela, picles e maionese', price:40.00, emoji:'🧒' },
+
+  // Sobremesas
+  { id:'so1', cat:'Sobremesas', name:'Brownie com Sorvete', desc:'Brownie com sorvete cremoso', price:20.00, emoji:'🍨' },
+  { id:'so2', cat:'Sobremesas', name:'Milk Shake', desc:'Paçoca, ovomaltine, morango, nutella e bacon', price:25.00, emoji:'🥤' },
+  { id:'so3', cat:'Sobremesas', name:'Pudim', desc:'Pudim tradicional', price:15.00, emoji:'🍮' },
+  { id:'so4', cat:'Sobremesas', name:'Brownie', desc:'Brownie individual', price:8.00, emoji:'🍫' },
+  { id:'so5', cat:'Sobremesas', name:'Cocada', desc:'Doce caseiro', price:7.00, emoji:'🥥' },
+
+  // Bebidas
+  { id:'be1', cat:'Bebidas', name:'Água sem Gás', desc:'Água mineral sem gás', price:4.50, emoji:'💧' },
+  { id:'be2', cat:'Bebidas', name:'Água com Gás', desc:'Água mineral com gás', price:4.50, emoji:'💧' },
+  { id:'be3', cat:'Bebidas', name:'Cerveja Long Neck', desc:'Long neck gelada', price:15.00, emoji:'🍺' },
+  { id:'be4', cat:'Bebidas', name:'Drinks Cozumel', desc:'Drinks especiais Cozumel', price:25.00, emoji:'🍹' },
+  { id:'be5', cat:'Bebidas', name:'Suco da Fruta 300ml', desc:'Abacaxi com hortelã, maracujá, laranja e limão', price:12.00, emoji:'🧃' },
+  { id:'be6', cat:'Bebidas', name:'Refrigerante 1,5L', desc:'Coca normal, coca zero, guaraná normal', price:20.00, emoji:'🥤' },
+  { id:'be7', cat:'Bebidas', name:'Refrigerante 310ml', desc:'Lata gelada', price:8.00, emoji:'🥤' },
+  { id:'be8', cat:'Bebidas', name:'Soda Italiana', desc:'Consulte os sabores disponíveis', price:15.00, emoji:'🍸' },
+  { id:'be9', cat:'Bebidas', name:'Suco de Laranja', desc:'Suco natural da fruta', price:15.00, emoji:'🍊' },
+  { id:'be10', cat:'Bebidas', name:'Suco de Limão', desc:'Suco natural da fruta', price:15.00, emoji:'🍋' },
+  { id:'be11', cat:'Bebidas', name:'Laramora', desc:'Suco de laranja com morango', price:15.00, emoji:'🍓' },
+  { id:'be12', cat:'Bebidas', name:'Refrigerante 600ml', desc:'Garrafa 600ml', price:10.00, emoji:'🥤' },
+  { id:'be13', cat:'Bebidas', name:'H2O', desc:'Bebida refrescante', price:12.00, emoji:'💦' },
 ];
 
-const MENU_SECTIONS = ['Combo do dia', 'Hamburgueres', 'Combos', 'Pratos executivos', 'Bebidas', 'Sobremesas'];
+const MENU_SECTIONS = ['Combo do dia', 'Hamburgueres', 'Combos', 'Pratos executivos', 'Entradas', 'Kids', 'Bebidas', 'Sobremesas'];
+
+const ITEM_PHOTOS = {
+  'Ãgua com GÃ¡s': 'assets/fotos_extraidas/foto_056.jpg',
+  'Ãgua sem GÃ¡s': 'assets/fotos_extraidas/foto_055.jpg',
+  'AlemÃ£o': 'assets/fotos_extraidas/foto_037.jpg',
+  'Americano': 'assets/fotos_extraidas/foto_029.jpg',
+  'Ancho Black Angus': 'assets/fotos_extraidas/foto_008.jpg',
+  'Argentino': 'assets/fotos_extraidas/foto_025.jpg',
+  'Australiano': 'assets/fotos_extraidas/foto_015.jpg',
+  'Bacon Empanado': 'assets/fotos_extraidas/foto_019.jpg',
+  'Batata Bacon e Cheddar': 'assets/fotos_extraidas/foto_020.jpg',
+  'Batata com Carne': 'assets/fotos_extraidas/foto_021.jpg',
+  'Batata Frita Grande': 'assets/fotos_extraidas/foto_023.jpg',
+  'Batata RÃºstica': 'assets/fotos_extraidas/foto_022.jpg',
+  'Bife a Cavalo': 'assets/fotos_extraidas/foto_010.jpg',
+  'Bife Acebolado': 'assets/fotos_extraidas/foto_014.jpg',
+  'Black Champion Combo': 'assets/fotos_extraidas/foto_041.jpg',
+  'Black Champion': 'assets/fotos_extraidas/foto_032.jpg',
+  'Black IPA': 'assets/fotos_extraidas/foto_036.jpg',
+  'Brasilian Burger': 'assets/fotos_extraidas/foto_027.jpg',
+  'Brasilian Combo': 'assets/fotos_extraidas/foto_039.jpg',
+  'Brownie com Sorvete': 'assets/fotos_extraidas/foto_053.jpg',
+  'Brownie': 'assets/fotos_extraidas/foto_053.jpg',
+  'Canadense': 'assets/fotos_extraidas/foto_034.jpg',
+  'Cerveja Long Neck': 'assets/fotos_extraidas/foto_057.jpg',
+  'Combo AlemÃ£o': 'assets/fotos_extraidas/foto_049.jpg',
+  'Combo Australiano #': 'assets/fotos_extraidas/foto_048.jpg',
+  'Combo Australiano + Batata + Refri': 'assets/fotos_extraidas/foto_002.jpg',
+  'Combo Australiano': 'assets/fotos_extraidas/foto_002.jpg',
+  'Combo Black IPA': 'assets/fotos_extraidas/foto_040.jpg',
+  'Combo Burger Kids': 'assets/fotos_extraidas/foto_052.jpg',
+  'Combo Canadense': 'assets/fotos_extraidas/foto_050.jpg',
+  'Combo do Chileno': 'assets/fotos_extraidas/foto_042.jpg',
+  'Combo Espanhol': 'assets/fotos_extraidas/foto_046.jpg',
+  'Combo Grego Frango': 'assets/fotos_extraidas/foto_043.jpg',
+  'Combo PortuguÃªs': 'assets/fotos_extraidas/foto_051.jpg',
+  'Coxinha sem Massa': 'assets/fotos_extraidas/foto_018.jpg',
+  'Croqueta': 'assets/fotos_extraidas/foto_017.jpg',
+  'Drinks Cozumel': 'assets/fotos_extraidas/foto_058.jpg',
+  'Espanhol': 'assets/fotos_extraidas/foto_035.jpg',
+  'Feijoada da Black': 'assets/fotos_extraidas/foto_009.jpg',
+  'FilÃ© de Peito de Frango': 'assets/fotos_extraidas/foto_005.jpg',
+  'Grego': 'assets/fotos_extraidas/foto_033.jpg',
+  'Laramora': 'assets/fotos_extraidas/foto_065.jpg',
+  'Milk Shake': 'assets/fotos_extraidas/foto_054.jpg',
+  'O Mais Barato da Black': 'assets/fotos_extraidas/foto_003.jpg',
+  'Onion Rings': 'assets/fotos_extraidas/foto_023.jpg',
+  'Panelao de Cheddar Combo': 'assets/fotos_extraidas/foto_030.jpg',
+  'Panelinha de Cheddar': 'assets/fotos_extraidas/foto_030.jpg',
+  'Parmegiana de Carne': 'assets/fotos_extraidas/foto_011.jpg',
+  'Picadinho de Carne Combo': 'assets/fotos_extraidas/foto_006.jpg',
+  'Picanha Fatiada da Black': 'assets/fotos_extraidas/foto_013.jpg',
+  'PortuguÃªs': 'assets/fotos_extraidas/foto_026.jpg',
+  'Prime Black': 'assets/fotos_extraidas/foto_024.jpg',
+  'Refrigerante 1,5L': 'assets/fotos_extraidas/foto_060.jpg',
+  'Refrigerante 310ml': 'assets/fotos_extraidas/foto_061.png',
+  'Soda Italiana': 'assets/fotos_extraidas/foto_062.jpg',
+  'Strogonoff de Carne': 'assets/fotos_extraidas/foto_012.jpg',
+  'Strogonoff de Frango Combo': 'assets/fotos_extraidas/foto_004.jpg',
+  'Suco da Fruta 300ml': 'assets/fotos_extraidas/foto_059.jpg',
+  'Suco de Laranja': 'assets/fotos_extraidas/foto_063.jpg',
+  'Suco de LimÃ£o': 'assets/fotos_extraidas/foto_064.webp',
+};
+
+function getItemPhoto(name) {
+  return ITEM_PHOTOS[name] || null;
+}
+
 let cart = {}; // { itemId: qty }
 let allOrders = [];
 let currentRecordCount = 0;
@@ -234,8 +395,9 @@ function renderMenuSections() {
       <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
         ${items.map(i => {
           const qty = cart[i.id] || 0;
+          const photo = getItemPhoto(i.name);
           return `<div class="menu-card flex flex-col">
-            <div class="flex items-center justify-center text-5xl py-6" style="background:rgba(255,255,255,0.03);">${i.emoji}</div>
+            <div class="menu-media flex items-center justify-center text-5xl">${photo ? `<img src="${photo}" alt="${i.name}" loading="lazy">` : i.emoji}</div>
             <div class="p-4 flex flex-col flex-1">
               <h4 class="font-bold text-sm mb-1">${i.name}</h4>
               <p class="text-xs opacity-50 mb-3 flex-1">${i.desc}</p>
@@ -398,7 +560,7 @@ const defaultConfig = {
   text_color: '#f6f1f1',
   primary_color: '#d11f2a',
   secondary_color: '#3a0d10',
-  font_family: 'DM Sans',
+  font_family: 'Nunito',
   font_size: 16
 };
 
@@ -424,44 +586,40 @@ function applyConfig(config) {
 
   const font = c('font_family');
   const baseSize = c('font_size');
-  document.body.style.fontFamily = `${font}, DM Sans, sans-serif`;
+  document.body.style.fontFamily = `${font}, Nunito, sans-serif`;
   document.body.style.fontSize = baseSize + 'px';
-
-  document.querySelectorAll('[style*="font-family"]').forEach(el => {
-    if (el.style.fontFamily.includes('Playfair')) {
-      el.style.fontFamily = `Playfair Display, ${font}, serif`;
-    }
-  });
 }
 
 // ===== SDK INIT =====
-window.elementSdk.init({
-  defaultConfig,
-  onConfigChange: async (config) => { applyConfig(config); },
-  mapToCapabilities: (config) => {
-    const c = key => config[key] || defaultConfig[key];
-    function mut(key) {
+if (window.elementSdk?.init) {
+  window.elementSdk.init({
+    defaultConfig,
+    onConfigChange: async (config) => { applyConfig(config); },
+    mapToCapabilities: (config) => {
+      const c = key => config[key] || defaultConfig[key];
+      function mut(key) {
+        return {
+          get: () => c(key),
+          set: (v) => { config[key] = v; window.elementSdk.setConfig({ [key]: v }); }
+        };
+      }
       return {
-        get: () => c(key),
-        set: (v) => { config[key] = v; window.elementSdk.setConfig({ [key]: v }); }
+        recolorables: [mut('background_color'), mut('surface_color'), mut('text_color'), mut('primary_color'), mut('secondary_color')],
+        borderables: [],
+        fontEditable: mut('font_family'),
+        fontSizeable: mut('font_size')
       };
+    },
+    mapToEditPanelValues: (config) => {
+      const c = key => config[key] || defaultConfig[key];
+      return new Map([
+        ['restaurant_name', c('restaurant_name')],
+        ['welcome_message', c('welcome_message')],
+        ['footer_text', c('footer_text')]
+      ]);
     }
-    return {
-      recolorables: [mut('background_color'), mut('surface_color'), mut('text_color'), mut('primary_color'), mut('secondary_color')],
-      borderables: [],
-      fontEditable: mut('font_family'),
-      fontSizeable: mut('font_size')
-    };
-  },
-  mapToEditPanelValues: (config) => {
-    const c = key => config[key] || defaultConfig[key];
-    return new Map([
-      ['restaurant_name', c('restaurant_name')],
-      ['welcome_message', c('welcome_message')],
-      ['footer_text', c('footer_text')]
-    ]);
-  }
-});
+  });
+}
 
 const dataHandler = {
   onDataChanged(data) {
@@ -471,6 +629,7 @@ const dataHandler = {
 };
 
 (async () => {
+  if (!window.dataSdk?.init) return;
   const r = await window.dataSdk.init(dataHandler);
   if (!r.isOk) console.error('Data SDK init failed');
 })();
