@@ -1,0 +1,484 @@
+<!doctype html>
+<html lang="pt-BR" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Black Angus Hamburgueria</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <script src="/_sdk/data_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&amp;family=Playfair+Display:wght@700;800&amp;display=swap" rel="stylesheet">
+  <style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; font-family: 'DM Sans', sans-serif; }
+
+.app-wrapper {
+  height: 100%;
+  width: 100%;
+  overflow: auto;
+  background: var(--bg-color);
+  color: var(--text-color);
+}
+
+:root {
+  --bg-color: #080808;
+  --surface-color: #121212;
+  --text-color: #f6f1f1;
+  --primary-color: #d11f2a;
+  --secondary-color: #3a0d10;
+}
+
+.cat-btn { transition: all 0.2s; border-bottom: 3px solid transparent; }
+.cat-btn.active { border-color: var(--primary-color); color: var(--primary-color); }
+.cat-btn:hover { color: var(--primary-color); }
+
+.section-block + .section-block { margin-top: 1.5rem; }
+
+.section-title {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+  font-family: 'Playfair Display', serif;
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--text-color);
+}
+
+.section-title::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(209,31,42,0.65), transparent);
+}
+
+.menu-card {
+  background: var(--surface-color);
+  border-radius: 16px;
+  overflow: hidden;
+  transition: transform 0.2s, box-shadow 0.2s;
+  cursor: pointer;
+  border: 1px solid rgba(255,255,255,0.05);
+}
+.menu-card:hover { transform: translateY(-4px); box-shadow: 0 10px 30px rgba(209,31,42,0.22); }
+
+.add-btn {
+  background: var(--primary-color);
+  transition: all 0.2s;
+}
+.add-btn:hover { filter: brightness(1.15); transform: scale(1.05); }
+
+.cart-item { animation: slideIn 0.25s ease-out; }
+@keyframes slideIn { from { opacity:0; transform:translateX(20px); } to { opacity:1; transform:translateX(0); } }
+
+.qty-btn {
+  width: 28px; height: 28px;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 50%;
+  background: var(--secondary-color);
+  color: white;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s;
+  border: none;
+  font-size: 16px;
+}
+.qty-btn:hover { filter: brightness(1.3); }
+
+.checkout-btn {
+  background: linear-gradient(135deg, var(--primary-color), #c0392b);
+  transition: all 0.25s;
+}
+.checkout-btn:hover { filter: brightness(1.1); transform: scale(1.02); }
+.checkout-btn:disabled { opacity: 0.4; cursor: not-allowed; transform: none; filter: none; }
+
+.toast-msg {
+  position: fixed; bottom: 80px; left: 50%; transform: translateX(-50%);
+  background: var(--primary-color); color: white; padding: 12px 28px;
+  border-radius: 30px; font-weight: 600; z-index: 999;
+  animation: toastAnim 2s ease forwards;
+}
+@keyframes toastAnim { 0%{opacity:0;transform:translateX(-50%) translateY(20px)} 15%{opacity:1;transform:translateX(-50%) translateY(0)} 80%{opacity:1} 100%{opacity:0;transform:translateX(-50%) translateY(-10px)} }
+
+.screen { display: none; height: 100%; }
+.screen.active { display: flex; flex-direction: column; }
+
+.pulse-dot {
+  width: 12px; height: 12px; border-radius: 50%; background: #2ecc71;
+  animation: pulse 1.5s infinite;
+}
+@keyframes pulse { 0%,100%{transform:scale(1);opacity:1} 50%{transform:scale(1.5);opacity:0.5} }
+
+.hero-gradient {
+  background: radial-gradient(circle at top, rgba(209,31,42,0.25) 0%, rgba(8,8,8,0.85) 45%, #050505 100%);
+}
+
+.order-success { animation: scaleIn 0.4s ease; }
+@keyframes scaleIn { from{transform:scale(0.8);opacity:0} to{transform:scale(1);opacity:1} }
+
+.spinner { border: 3px solid rgba(255,255,255,0.2); border-top-color: white; border-radius: 50%; width: 24px; height: 24px; animation: spin 0.6s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+</style>
+  <style>body { box-sizing: border-box; }</style>
+ </head>
+ <body class="h-full">
+  <div class="app-wrapper" id="app"><!-- TELA INICIAL -->
+   <div id="screen-welcome" class="screen active">
+    <div class="hero-gradient flex flex-col items-center justify-center h-full text-center px-6">
+     <div class="mb-6" style="font-size:64px;">
+        🥩
+     </div>
+       <h1 id="el-restaurant-name" class="text-4xl md:text-5xl font-extrabold mb-4" style="font-family:'Playfair Display',serif; color:var(--primary-color);">Black Angus Hamburgueria</h1>
+     <p id="el-welcome-msg" class="text-xl md:text-2xl opacity-80 mb-10 max-w-md">Bem-vindo! Faça seu pedido</p><button onclick="showScreen('screen-menu')" class="checkout-btn text-white text-xl font-bold px-12 py-5 rounded-2xl flex items-center gap-3"> <i data-lucide="utensils" style="width:28px;height:28px;"></i> Iniciar Pedido </button>
+     <p id="el-footer-welcome" class="mt-10 opacity-40 text-sm">Obrigado pela preferência!</p>
+    </div>
+   </div><!-- TELA DO CARDÁPIO -->
+   <div id="screen-menu" class="screen"><!-- Header -->
+    <header class="flex items-center justify-between px-5 py-4 border-b" style="border-color:rgba(255,255,255,0.08); background:var(--surface-color);"><button onclick="showScreen('screen-welcome')" class="opacity-60 hover:opacity-100 transition"> <i data-lucide="arrow-left" style="width:24px;height:24px;"></i> </button>
+      <h2 id="el-restaurant-header" class="font-bold text-lg" style="font-family:'Playfair Display',serif;">Black Angus Hamburgueria</h2><button onclick="showScreen('screen-cart')" class="relative"> <i data-lucide="shopping-bag" style="width:24px;height:24px;"></i> <span id="cart-badge" class="absolute -top-2 -right-2 text-xs font-bold rounded-full w-5 h-5 flex items-center justify-center text-white" style="background:var(--primary-color); display:none;">0</span> </button>
+    </header><!-- Categorias -->
+        <div class="px-4 py-3 text-sm opacity-70" style="background:var(--surface-color);">Escolha sua refeição nas seções abaixo.</div><!-- Grid de itens -->
+    <main class="flex-1 overflow-auto px-4 py-4">
+      <div id="menu-sections"></div>
+    </main>
+   </div><!-- TELA DO CARRINHO -->
+   <div id="screen-cart" class="screen">
+    <header class="flex items-center justify-between px-5 py-4 border-b" style="border-color:rgba(255,255,255,0.08); background:var(--surface-color);"><button onclick="showScreen('screen-menu')" class="opacity-60 hover:opacity-100 transition"> <i data-lucide="arrow-left" style="width:24px;height:24px;"></i> </button>
+     <h2 class="font-bold text-lg">Seu Pedido</h2>
+     <div style="width:24px;"></div>
+    </header>
+    <main class="flex-1 overflow-auto px-5 py-4" id="cart-items-container">
+     <div id="cart-empty" class="flex flex-col items-center justify-center h-full opacity-50"><i data-lucide="shopping-bag" style="width:64px;height:64px;" class="mb-4"></i>
+      <p class="text-lg">Seu carrinho está vazio</p>
+     </div>
+     <div id="cart-items-list"></div>
+    </main>
+    <footer class="px-5 py-4 border-t" style="border-color:rgba(255,255,255,0.08); background:var(--surface-color);">
+     <div class="flex justify-between items-center mb-4"><span class="text-lg font-semibold opacity-70">Total</span> <span id="cart-total" class="text-2xl font-extrabold" style="color:var(--primary-color);">R$ 0,00</span>
+     </div><button id="btn-checkout" onclick="showScreen('screen-checkout')" disabled class="checkout-btn w-full text-white text-lg font-bold py-4 rounded-xl flex items-center justify-center gap-2"> <i data-lucide="check-circle" style="width:22px;height:22px;"></i> Finalizar Pedido </button>
+    </footer>
+   </div><!-- TELA DE CHECKOUT -->
+   <div id="screen-checkout" class="screen">
+    <header class="flex items-center justify-between px-5 py-4 border-b" style="border-color:rgba(255,255,255,0.08); background:var(--surface-color);"><button onclick="showScreen('screen-cart')" class="opacity-60 hover:opacity-100 transition"> <i data-lucide="arrow-left" style="width:24px;height:24px;"></i> </button>
+      <h2 class="font-bold text-lg">Black Angus Hamburgueria</h2>
+     <div style="width:24px;"></div>
+    </header>
+    <main class="flex-1 overflow-auto px-5 py-6 flex flex-col items-center">
+     <div class="w-full max-w-md"><label for="customer-name" class="block mb-2 font-semibold opacity-70">Seu Nome (opcional)</label> <input id="customer-name" type="text" placeholder="Digite seu nome" class="w-full px-4 py-3 rounded-xl text-white font-medium mb-6 outline-none focus:ring-2" style="background:var(--surface-color); border:1px solid rgba(255,255,255,0.1); --tw-ring-color:var(--primary-color);">
+      <div id="checkout-summary" class="rounded-xl p-5 mb-6" style="background:var(--surface-color);"></div>
+      <div class="flex justify-between items-center mb-6"><span class="text-lg font-semibold opacity-70">Total</span> <span id="checkout-total" class="text-3xl font-extrabold" style="color:var(--primary-color);">R$ 0,00</span>
+      </div><button id="btn-confirm" onclick="confirmOrder()" class="checkout-btn w-full text-white text-lg font-bold py-4 rounded-xl flex items-center justify-center gap-2"> <i data-lucide="send" style="width:22px;height:22px;"></i> Confirmar Pedido </button>
+     </div>
+    </main>
+   </div><!-- TELA DE SUCESSO -->
+   <div id="screen-success" class="screen">
+    <div class="flex flex-col items-center justify-center h-full text-center px-6">
+     <div class="order-success">
+      <div class="w-24 h-24 rounded-full flex items-center justify-center mb-6 mx-auto" style="background:rgba(46,204,113,0.15);"><i data-lucide="check" style="width:48px;height:48px;color:#2ecc71;"></i>
+      </div>
+      <h2 class="text-3xl font-extrabold mb-2" style="font-family:'Playfair Display',serif;">Pedido Enviado!</h2>
+      <p id="success-order-id" class="text-lg opacity-60 mb-2"></p>
+      <p id="success-name" class="opacity-50 mb-8"></p>
+      <div class="flex items-center gap-2 justify-center mb-10">
+       <div class="pulse-dot"></div><span class="opacity-70">Preparando seu pedido...</span>
+      </div><button onclick="resetOrder()" class="checkout-btn text-white text-lg font-bold px-10 py-4 rounded-xl"> Novo Pedido </button>
+     </div>
+     <p id="el-footer-success" class="mt-10 opacity-40 text-sm">Obrigado pela preferência!</p>
+    </div>
+   </div>
+  </div>
+  <script>
+// ===== MENU DATA =====
+const MENU = [
+  { id:'cd1', cat:'Combo do dia', name:'Combo Angus Clássico', desc:'Hambúrguer 180g, fritas e refrigerante', price:39.90, emoji:'🔥' },
+  { id:'cd2', cat:'Combo do dia', name:'Combo Angus Bacon', desc:'Hambúrguer especial, fritas e bebida 350ml', price:44.90, emoji:'🥓' },
+  { id:'hb1', cat:'Hamburgueres', name:'Black Angus Smash', desc:'Duplo smash, cheddar e molho da casa', price:32.90, emoji:'🍔' },
+  { id:'hb2', cat:'Hamburgueres', name:'Bacon Supreme', desc:'Blend bovino, bacon crocante e cebola caramelizada', price:36.90, emoji:'🥓' },
+  { id:'hb3', cat:'Hamburgueres', name:'Chicken Crunch', desc:'Frango crocante, alface e maionese defumada', price:31.90, emoji:'🍗' },
+  { id:'cb1', cat:'Combos', name:'Combo Black Angus', desc:'Hambúrguer, fritas e bebida', price:48.90, emoji:'🍟' },
+  { id:'cb2', cat:'Combos', name:'Combo Duplo Red', desc:'Dois burgers, anéis de cebola e refrigerante', price:56.90, emoji:'🧾' },
+  { id:'pe1', cat:'Pratos executivos', name:'Bife Angus Executivo', desc:'Arroz, feijão, salada e fritas', price:42.90, emoji:'🍽️' },
+  { id:'pe2', cat:'Pratos executivos', name:'Frango Grelhado', desc:'Purê, legumes salteados e arroz', price:38.90, emoji:'🥘' },
+  { id:'be1', cat:'Bebidas', name:'Refrigerante', desc:'Lata 350ml', price:8.90, emoji:'🥤' },
+  { id:'be2', cat:'Bebidas', name:'Suco Natural', desc:'Laranja, limão ou maracujá', price:12.90, emoji:'🍊' },
+  { id:'be3', cat:'Bebidas', name:'Água Mineral', desc:'500ml com ou sem gás', price:5.90, emoji:'💧' },
+  { id:'so1', cat:'Sobremesas', name:'Brownie', desc:'Chocolate intenso com sorvete', price:19.90, emoji:'🍫' },
+  { id:'so2', cat:'Sobremesas', name:'Petit Gâteau', desc:'Chocolate quente e sorvete de baunilha', price:24.90, emoji:'🍮' },
+];
+
+const MENU_SECTIONS = ['Combo do dia', 'Hamburgueres', 'Combos', 'Pratos executivos', 'Bebidas', 'Sobremesas'];
+let cart = {}; // { itemId: qty }
+let allOrders = [];
+let currentRecordCount = 0;
+
+// ===== FORMATTING =====
+function fmt(v) { return 'R$ ' + v.toFixed(2).replace('.',','); }
+
+// ===== SCREENS =====
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  if (id === 'screen-cart') renderCart();
+  if (id === 'screen-checkout') renderCheckout();
+  lucide.createIcons();
+}
+
+// ===== MENU GRID =====
+function renderMenuSections() {
+  const container = document.getElementById('menu-sections');
+  container.innerHTML = MENU_SECTIONS.map(section => {
+    const items = MENU.filter(item => item.cat === section);
+    return `<section class="section-block mb-6">
+      <h3 class="section-title">${section}</h3>
+      <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+        ${items.map(i => {
+          const qty = cart[i.id] || 0;
+          return `<div class="menu-card flex flex-col">
+            <div class="flex items-center justify-center text-5xl py-6" style="background:rgba(255,255,255,0.03);">${i.emoji}</div>
+            <div class="p-4 flex flex-col flex-1">
+              <h4 class="font-bold text-sm mb-1">${i.name}</h4>
+              <p class="text-xs opacity-50 mb-3 flex-1">${i.desc}</p>
+              <div class="flex items-center justify-between">
+                <span class="font-extrabold" style="color:var(--primary-color);">${fmt(i.price)}</span>
+                ${qty === 0
+                  ? `<button class="add-btn text-white w-9 h-9 rounded-full flex items-center justify-center" onclick="addToCart('${i.id}')"><i data-lucide="plus" style="width:18px;height:18px;"></i></button>`
+                  : `<div class="flex items-center gap-2">
+                      <button class="qty-btn" onclick="removeFromCart('${i.id}')">−</button>
+                      <span class="font-bold text-sm w-5 text-center">${qty}</span>
+                      <button class="qty-btn" onclick="addToCart('${i.id}')">+</button>
+                    </div>`
+                }
+              </div>
+            </div>
+          </div>`;
+        }).join('')}
+      </div>
+    </section>`;
+  }).join('');
+  lucide.createIcons();
+}
+
+// ===== CART LOGIC =====
+function addToCart(id) {
+  cart[id] = (cart[id]||0) + 1;
+  updateBadge();
+  renderMenuSections();
+  showToast('Item adicionado!');
+}
+
+function removeFromCart(id) {
+  if (cart[id]) { cart[id]--; if (cart[id]<=0) delete cart[id]; }
+  updateBadge();
+  renderMenuSections();
+}
+
+function updateBadge() {
+  const total = Object.values(cart).reduce((a,b)=>a+b,0);
+  const badge = document.getElementById('cart-badge');
+  badge.style.display = total > 0 ? 'flex' : 'none';
+  badge.textContent = total;
+  document.getElementById('btn-checkout').disabled = total === 0;
+}
+
+function getCartTotal() {
+  return Object.entries(cart).reduce((sum,[id,qty]) => {
+    const item = MENU.find(i=>i.id===id);
+    return sum + (item ? item.price * qty : 0);
+  }, 0);
+}
+
+function renderCart() {
+  const list = document.getElementById('cart-items-list');
+  const empty = document.getElementById('cart-empty');
+  const entries = Object.entries(cart).filter(([,q])=>q>0);
+
+  if (entries.length === 0) {
+    empty.style.display = 'flex';
+    list.innerHTML = '';
+  } else {
+    empty.style.display = 'none';
+    list.innerHTML = entries.map(([id,qty]) => {
+      const item = MENU.find(i=>i.id===id);
+      return `<div class="cart-item flex items-center gap-4 py-4 border-b" style="border-color:rgba(255,255,255,0.06);">
+        <span class="text-3xl">${item.emoji}</span>
+        <div class="flex-1">
+          <p class="font-bold text-sm">${item.name}</p>
+          <p class="text-xs opacity-50">${fmt(item.price)} cada</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button class="qty-btn" onclick="cartMinus('${id}')">−</button>
+          <span class="font-bold w-5 text-center">${qty}</span>
+          <button class="qty-btn" onclick="cartPlus('${id}')">+</button>
+        </div>
+        <span class="font-bold ml-2" style="color:var(--primary-color);">${fmt(item.price*qty)}</span>
+      </div>`;
+    }).join('');
+  }
+  document.getElementById('cart-total').textContent = fmt(getCartTotal());
+  updateBadge();
+}
+
+function cartPlus(id) { cart[id]=(cart[id]||0)+1; renderCart(); }
+function cartMinus(id) { if(cart[id]){cart[id]--;if(cart[id]<=0)delete cart[id];} renderCart(); }
+
+// ===== CHECKOUT =====
+function renderCheckout() {
+  const entries = Object.entries(cart).filter(([,q])=>q>0);
+  document.getElementById('checkout-summary').innerHTML = entries.map(([id,qty])=>{
+    const item = MENU.find(i=>i.id===id);
+    return `<div class="flex justify-between py-2 text-sm"><span>${qty}x ${item.name}</span><span class="font-bold">${fmt(item.price*qty)}</span></div>`;
+  }).join('');
+  document.getElementById('checkout-total').textContent = fmt(getCartTotal());
+}
+
+async function confirmOrder() {
+  const btn = document.getElementById('btn-confirm');
+  btn.disabled = true;
+  btn.innerHTML = '<div class="spinner"></div>';
+
+  if (currentRecordCount >= 999) {
+    btn.disabled = false;
+    btn.innerHTML = '<i data-lucide="send" style="width:22px;height:22px;"></i> Confirmar Pedido';
+    lucide.createIcons();
+    showToast('Limite de pedidos atingido!');
+    return;
+  }
+
+  const orderId = 'PED-' + String(Date.now()).slice(-6);
+  const name = document.getElementById('customer-name').value.trim() || 'Cliente';
+  const entries = Object.entries(cart).filter(([,q])=>q>0);
+  const itemsSummary = entries.map(([id,qty])=>{ const it=MENU.find(i=>i.id===id); return `${qty}x ${it.name}`; }).join(', ');
+
+  const result = await window.dataSdk.create({
+    order_id: orderId,
+    items_json: itemsSummary,
+    total: getCartTotal(),
+    customer_name: name,
+    status: 'pending',
+    created_at: new Date().toISOString()
+  });
+
+  btn.disabled = false;
+  btn.innerHTML = '<i data-lucide="send" style="width:22px;height:22px;"></i> Confirmar Pedido';
+  lucide.createIcons();
+
+  if (result.isOk) {
+    document.getElementById('success-order-id').textContent = 'Pedido ' + orderId;
+    document.getElementById('success-name').textContent = name !== 'Cliente' ? name : '';
+    showScreen('screen-success');
+  } else {
+    showToast('Erro ao enviar pedido. Tente novamente.');
+  }
+}
+
+function resetOrder() {
+  cart = {};
+  document.getElementById('customer-name').value = '';
+  updateBadge();
+  showScreen('screen-welcome');
+}
+
+// ===== TOAST =====
+function showToast(msg) {
+  const t = document.createElement('div');
+  t.className = 'toast-msg';
+  t.textContent = msg;
+  document.getElementById('app').appendChild(t);
+  setTimeout(()=>t.remove(), 2100);
+}
+
+// ===== CONFIG =====
+const defaultConfig = {
+  restaurant_name: 'Black Angus Hamburgueria',
+  welcome_message: 'Bem-vindo! Faça seu pedido',
+  footer_text: 'Obrigado pela preferência!',
+  background_color: '#080808',
+  surface_color: '#121212',
+  text_color: '#f6f1f1',
+  primary_color: '#d11f2a',
+  secondary_color: '#3a0d10',
+  font_family: 'DM Sans',
+  font_size: 16
+};
+
+function applyConfig(config) {
+  const c = key => config[key] || defaultConfig[key];
+
+  document.getElementById('el-restaurant-name').textContent = c('restaurant_name');
+  document.getElementById('el-restaurant-header').textContent = c('restaurant_name');
+  document.getElementById('el-welcome-msg').textContent = c('welcome_message');
+  document.getElementById('el-footer-welcome').textContent = c('footer_text');
+  document.getElementById('el-footer-success').textContent = c('footer_text');
+
+  const root = document.documentElement;
+  root.style.setProperty('--bg-color', c('background_color'));
+  root.style.setProperty('--surface-color', c('surface_color'));
+  root.style.setProperty('--text-color', c('text_color'));
+  root.style.setProperty('--primary-color', c('primary_color'));
+  root.style.setProperty('--secondary-color', c('secondary_color'));
+
+  document.title = c('restaurant_name');
+  document.querySelector('.app-wrapper').style.background = c('background_color');
+  document.querySelector('.app-wrapper').style.color = c('text_color');
+
+  const font = c('font_family');
+  const baseSize = c('font_size');
+  document.body.style.fontFamily = `${font}, DM Sans, sans-serif`;
+  document.body.style.fontSize = baseSize + 'px';
+
+  document.querySelectorAll('[style*="font-family"]').forEach(el => {
+    if (el.style.fontFamily.includes('Playfair')) {
+      el.style.fontFamily = `Playfair Display, ${font}, serif`;
+    }
+  });
+}
+
+// ===== SDK INIT =====
+window.elementSdk.init({
+  defaultConfig,
+  onConfigChange: async (config) => { applyConfig(config); },
+  mapToCapabilities: (config) => {
+    const c = key => config[key] || defaultConfig[key];
+    function mut(key) {
+      return {
+        get: () => c(key),
+        set: (v) => { config[key] = v; window.elementSdk.setConfig({ [key]: v }); }
+      };
+    }
+    return {
+      recolorables: [mut('background_color'), mut('surface_color'), mut('text_color'), mut('primary_color'), mut('secondary_color')],
+      borderables: [],
+      fontEditable: mut('font_family'),
+      fontSizeable: mut('font_size')
+    };
+  },
+  mapToEditPanelValues: (config) => {
+    const c = key => config[key] || defaultConfig[key];
+    return new Map([
+      ['restaurant_name', c('restaurant_name')],
+      ['welcome_message', c('welcome_message')],
+      ['footer_text', c('footer_text')]
+    ]);
+  }
+});
+
+const dataHandler = {
+  onDataChanged(data) {
+    allOrders = data;
+    currentRecordCount = data.length;
+  }
+};
+
+(async () => {
+  const r = await window.dataSdk.init(dataHandler);
+  if (!r.isOk) console.error('Data SDK init failed');
+})();
+
+// Initial render
+renderMenuSections();
+updateBadge();
+lucide.createIcons();
+</script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9f0dd1f74430e0e5',t:'MTc3Njk1NzI5MC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
