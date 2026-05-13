@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="pt-BR" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Burger House</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&amp;family=DM+Sans:wght@400;500;700&amp;display=swap" rel="stylesheet">
+  <style>
+    .font-display { font-family: 'Bebas Neue', cursive; }
+    .font-body { font-family: 'DM Sans', sans-serif; }
+    @keyframes flame {
+      0%, 100% { transform: scaleY(1); opacity: 1; }
+      50% { transform: scaleY(1.1); opacity: 0.8; }
+    }
+    .flame-anim { animation: flame 2s ease-in-out infinite; }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .fade-up { animation: fadeUp 0.8s ease forwards; opacity: 0; }
+    .fade-up-1 { animation-delay: 0.1s; }
+    .fade-up-2 { animation-delay: 0.3s; }
+    .fade-up-3 { animation-delay: 0.5s; }
+    .fade-up-4 { animation-delay: 0.7s; }
+  </style>
+  <style>body { box-sizing: border-box; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full font-body">
+  <div id="app" class="w-full h-full overflow-auto" style="background-color: #1a1a1a;">
+   <!-- Hero -->
+   <section class="relative w-full text-center py-20 px-6" style="background: linear-gradient(135deg, #1a1a1a 0%, #2d1810 50%, #1a1a1a 100%);">
+    <div class="flame-anim inline-block mb-4 text-6xl">
+     🔥
+    </div>
+    <img id="el-logo" src="/assets/logo-black-angus.jpg" alt="BURGER HOUSE" class="mx-auto mb-4 w-48 md:w-64" />
+    <h1 id="el-name" class="font-display text-5xl md:text-7xl tracking-wide mb-2" style="color: #f5a623;">BURGER HOUSE</h1>
+    <p id="el-slogan" class="text-xl md:text-2xl font-medium" style="color: #f0e6d3;">O melhor hambúrguer da cidade</p>
+    <div class="mt-8 flex justify-center gap-2">
+     <span class="inline-block w-3 h-3 rounded-full" style="background-color: #f5a623;"></span> <span class="inline-block w-12 h-3 rounded-full" style="background-color: #f5a623;"></span> <span class="inline-block w-3 h-3 rounded-full" style="background-color: #f5a623;"></span>
+    </div>
+   </section><!-- Destaques -->
+   <section class="w-full py-16 px-6">
+    <div class="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-6 text-center">
+     <div class="fade-up fade-up-1 p-6 rounded-2xl" style="background-color: #2a2a2a;">
+      <div class="text-4xl mb-3">
+       🍔
+      </div>
+      <h3 class="font-display text-2xl mb-2" style="color: #f5a623;">Smash Burger</h3>
+      <p style="color: #f0e6d3;" class="text-sm">Blend secreto, queijo derretido e molho especial da casa</p>
+     </div>
+     <div class="fade-up fade-up-2 p-6 rounded-2xl" style="background-color: #2a2a2a;">
+      <div class="text-4xl mb-3">
+       🍟
+      </div>
+      <h3 class="font-display text-2xl mb-2" style="color: #f5a623;">Batatas Rústicas</h3>
+      <p style="color: #f0e6d3;" class="text-sm">Crocantes por fora, macias por dentro com tempero defumado</p>
+     </div>
+     <div class="fade-up fade-up-3 p-6 rounded-2xl" style="background-color: #2a2a2a;">
+      <div class="text-4xl mb-3">
+       🥤
+      </div>
+      <h3 class="font-display text-2xl mb-2" style="color: #f5a623;">Milkshakes</h3>
+      <p style="color: #f0e6d3;" class="text-sm">Artesanais com sorvete premium em diversos sabores</p>
+     </div>
+    </div>
+   </section><!-- Contato -->
+   <section class="w-full py-16 px-6" style="background-color: #2a2a2a;">
+    <div class="max-w-3xl mx-auto">
+     <h2 class="font-display text-5xl text-center mb-12" style="color: #f5a623;">CONTATO</h2>
+     <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+      <div class="fade-up fade-up-2 flex items-start gap-4">
+       <div class="p-3 rounded-xl" style="background-color: #f5a623;">
+        <i data-lucide="phone" style="color: #1a1a1a; width:24px; height:24px;"></i>
+       </div>
+       <div>
+        <h4 class="font-bold mb-1" style="color: #f0e6d3;">Telefone</h4>
+        <p id="el-phone" style="color: #c4b59b;">(11) 99999-9999</p>
+       </div>
+      </div>
+      <div class="fade-up fade-up-3 flex items-start gap-4">
+       <div class="p-3 rounded-xl" style="background-color: #f5a623;">
+        <i data-lucide="mail" style="color: #1a1a1a; width:24px; height:24px;"></i>
+       </div>
+       <div>
+        <h4 class="font-bold mb-1" style="color: #f0e6d3;">Email</h4>
+        <p id="el-email" style="color: #c4b59b;">contato@burgerhouse.com</p>
+       </div>
+      </div>
+      <div class="fade-up fade-up-3 flex items-start gap-4">
+       <div class="p-3 rounded-xl" style="background-color: #f5a623;">
+        <i data-lucide="map-pin" style="color: #1a1a1a; width:24px; height:24px;"></i>
+       </div>
+       <div>
+        <h4 class="font-bold mb-1" style="color: #f0e6d3;">Endereço</h4>
+        <p id="el-address" style="color: #c4b59b;">Rua dos Sabores, 123 - Centro, São Paulo</p>
+       </div>
+      </div>
+      <div class="fade-up fade-up-4 flex items-start gap-4">
+       <div class="p-3 rounded-xl" style="background-color: #f5a623;">
+        <i data-lucide="clock" style="color: #1a1a1a; width:24px; height:24px;"></i>
+       </div>
+       <div>
+        <h4 class="font-bold mb-1" style="color: #f0e6d3;">Horário</h4>
+        <p id="el-hours" style="color: #c4b59b;">Ter-Dom: 18h - 00h</p>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- Botão de Pedidos -->
+   <section class="w-full py-12 px-6">
+    <div class="max-w-3xl mx-auto text-center"><a id="el-order-btn" href="https://pedidos.burgerhouse.com" target="_blank" rel="noopener noreferrer" class="inline-block px-12 py-4 rounded-2xl font-bold text-xl transition-all duration-300 hover:scale-105 shadow-lg" style="background-color: #f5a623; color: #1a1a1a;"> 🛒 FAZER PEDIDO AGORA </a>
+    </div>
+   </section><!-- Localização -->
+   <section class="w-full py-16 px-6">
+    <div class="max-w-3xl mx-auto text-center">
+     <h2 class="font-display text-5xl mb-8" style="color: #f5a623;">LOCALIZAÇÃO</h2>
+     <div class="rounded-2xl overflow-hidden border-4" style="border-color: #f5a623;">
+      <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3657.197!2d-46.6388!3d-23.5505!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjPCsDMzJzAxLjgiUyA0NsKwMzgnMTkuNyJX!5e0!3m2!1spt-BR!2sbr!4v1" width="100%" height="300" style="border:0;" allowfullscreen loading="lazy"></iframe>
+     </div>
+    </div>
+   </section><!-- Redes Sociais -->
+   <section class="w-full py-16 px-6" style="background-color: #2a2a2a;">
+    <div class="max-w-3xl mx-auto text-center">
+     <h2 class="font-display text-5xl mb-12" style="color: #f5a623;">NOS SIGA</h2>
+     <div class="flex justify-center gap-6 flex-wrap"><a id="el-instagram" href="https://instagram.com/burgerhouse" target="_blank" rel="noopener noreferrer" class="p-4 rounded-xl transition-all duration-300 hover:scale-110" style="background-color: #f5a623;"><i data-lucide="instagram" style="color: #1a1a1a; width:32px; height:32px;"></i> </a> <a id="el-facebook" href="https://facebook.com/burgerhouse" target="_blank" rel="noopener noreferrer" class="p-4 rounded-xl transition-all duration-300 hover:scale-110" style="background-color: #f5a623;"><i data-lucide="facebook" style="color: #1a1a1a; width:32px; height:32px;"></i> </a> <a id="el-whatsapp" href="https://wa.me/5511999999999" target="_blank" rel="noopener noreferrer" class="p-4 rounded-xl transition-all duration-300 hover:scale-110" style="background-color: #f5a623;"><i data-lucide="message-circle" style="color: #1a1a1a; width:32px; height:32px;"></i> </a>
+     </div>
+    </div>
+   </section><!-- Footer -->
+   <footer class="w-full py-8 px-6 text-center" style="background-color: #2a2a2a;">
+    <p class="font-display text-2xl mb-2" style="color: #f5a623;">BURGER HOUSE</p>
+    <p class="text-sm" style="color: #c4b59b;">©️ 2024 Todos os direitos reservados</p>
+   </footer>
+  </div>
+  <script>
+    const defaultConfig = {
+      restaurant_name: 'BURGER HOUSE',
+      slogan: 'O melhor hambúrguer da cidade',
+      phone: '(11) 99999-9999',
+      email: 'contato@burgerhouse.com',
+      address: 'Rua dos Sabores, 123 - Centro, São Paulo',
+      hours: 'Ter-Dom: 18h - 00h',
+      instagram_url: 'https://instagram.com/burgerhouse',
+      facebook_url: 'https://facebook.com/burgerhouse',
+      whatsapp_url: 'https://wa.me/5511999999999',
+      order_url: 'https://pedidos.burgerhouse.com',
+      background_color: '#1a1a1a',
+      accent_color: '#f5a623',
+      text_color: '#f0e6d3',
+      surface_color: '#2a2a2a',
+      secondary_text_color: '#c4b59b',
+      font_family: 'DM Sans',
+      font_size: 16
+    };
+
+    function applyConfig(config) {
+      document.getElementById('el-name').textContent = config.restaurant_name || defaultConfig.restaurant_name;
+      document.getElementById('el-slogan').textContent = config.slogan || defaultConfig.slogan;
+      document.getElementById('el-phone').textContent = config.phone || defaultConfig.phone;
+      document.getElementById('el-email').textContent = config.email || defaultConfig.email;
+      document.getElementById('el-address').textContent = config.address || defaultConfig.address;
+      document.getElementById('el-hours').textContent = config.hours || defaultConfig.hours;
+      document.getElementById('el-order-btn').href = config.order_url || defaultConfig.order_url;
+      document.getElementById('el-instagram').href = config.instagram_url || defaultConfig.instagram_url;
+      document.getElementById('el-facebook').href = config.facebook_url || defaultConfig.facebook_url;
+      document.getElementById('el-whatsapp').href = config.whatsapp_url || defaultConfig.whatsapp_url;
+
+      const bg = config.background_color || defaultConfig.background_color;
+      const accent = config.accent_color || defaultConfig.accent_color;
+      const text = config.text_color || defaultConfig.text_color;
+      const surface = config.surface_color || defaultConfig.surface_color;
+      const secText = config.secondary_text_color || defaultConfig.secondary_text_color;
+
+      document.getElementById('app').style.backgroundColor = bg;
+
+      document.querySelectorAll('[style*="color: #f5a623"], .font-display').forEach(el => {
+        if (el.style.color === 'rgb(245, 166, 35)' || el.style.color === '#f5a623') el.style.color = accent;
+      });
+      document.querySelectorAll('[style*="color: #f0e6d3"]').forEach(el => {
+        if (el.style.color === 'rgb(240, 230, 211)' || el.style.color === '#f0e6d3') el.style.color = text;
+      });
+      document.querySelectorAll('[style*="color: #c4b59b"]').forEach(el => {
+        if (el.style.color === 'rgb(196, 181, 155)' || el.style.color === '#c4b59b') el.style.color = secText;
+      });
+      document.querySelectorAll('[style*="background-color: #2a2a2a"]').forEach(el => {
+        el.style.backgroundColor = surface;
+      });
+      document.querySelectorAll('[style*="background-color: #f5a623"]').forEach(el => {
+        el.style.backgroundColor = accent;
+      });
+      document.querySelectorAll('[style*="border-color: #f5a623"]').forEach(el => {
+        el.style.borderColor = accent;
+      });
+
+      const font = config.font_family || defaultConfig.font_family;
+      const size = config.font_size || defaultConfig.font_size;
+      document.body.style.fontFamily = `${font}, DM Sans, sans-serif`;
+      document.body.style.fontSize = `${size}px`;
+    }
+
+    window.elementSdk.init({
+      defaultConfig,
+      onConfigChange: async (config) => { applyConfig(config); },
+      mapToCapabilities: (config) => ({
+        recolorables: [
+          { get: () => config.background_color || defaultConfig.background_color, set: (v) => { config.background_color = v; window.elementSdk.setConfig({ background_color: v }); } },
+          { get: () => config.surface_color || defaultConfig.surface_color, set: (v) => { config.surface_color = v; window.elementSdk.setConfig({ surface_color: v }); } },
+          { get: () => config.text_color || defaultConfig.text_color, set: (v) => { config.text_color = v; window.elementSdk.setConfig({ text_color: v }); } },
+          { get: () => config.accent_color || defaultConfig.accent_color, set: (v) => { config.accent_color = v; window.elementSdk.setConfig({ accent_color: v }); } },
+          { get: () => config.secondary_text_color || defaultConfig.secondary_text_color, set: (v) => { config.secondary_text_color = v; window.elementSdk.setConfig({ secondary_text_color: v }); } }
+        ],
+        borderables: [],
+        fontEditable: { get: () => config.font_family || defaultConfig.font_family, set: (v) => { config.font_family = v; window.elementSdk.setConfig({ font_family: v }); } },
+        fontSizeable: { get: () => config.font_size || defaultConfig.font_size, set: (v) => { config.font_size = v; window.elementSdk.setConfig({ font_size: v }); } }
+      }),
+      mapToEditPanelValues: (config) => new Map([
+        ['restaurant_name', config.restaurant_name || defaultConfig.restaurant_name],
+        ['slogan', config.slogan || defaultConfig.slogan],
+        ['phone', config.phone || defaultConfig.phone],
+        ['email', config.email || defaultConfig.email],
+        ['address', config.address || defaultConfig.address],
+        ['hours', config.hours || defaultConfig.hours],
+        ['instagram_url', config.instagram_url || defaultConfig.instagram_url],
+        ['facebook_url', config.facebook_url || defaultConfig.facebook_url],
+        ['whatsapp_url', config.whatsapp_url || defaultConfig.whatsapp_url],
+        ['order_url', config.order_url || defaultConfig.order_url]
+      ])
+    });
+
+    lucide.createIcons();
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9fb48a820256628f',t:'MTc3ODcwNTQ4NS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
