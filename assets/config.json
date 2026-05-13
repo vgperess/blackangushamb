@@ -1,0 +1,12 @@
+{
+  "restaurant_name": "Black Angus Hamburgueria",
+  "welcome_message": "Bem-vindo! Faça seu pedido",
+  "footer_text": "Obrigado pela preferência!",
+  "background_color": "#080808",
+  "surface_color": "#121212",
+  "text_color": "#f6f1f1",
+  "primary_color": "#d11f2a",
+  "secondary_color": "#3a0d10",
+  "font_family": "Nunito",
+  "font_size": 16
+}
