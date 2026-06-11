@@ -33,6 +33,42 @@ html, body { height: 100%; font-family: 'Nunito', sans-serif; }
 .cat-btn.active { border-color: var(--primary-color); color: var(--primary-color); }
 .cat-btn:hover { color: var(--primary-color); }
 
+.filter-bar {
+  display: flex;
+  gap: 0.75rem;
+  overflow-x: auto;
+  padding-bottom: 0.25rem;
+  scrollbar-width: none;
+}
+
+.filter-bar::-webkit-scrollbar { display: none; }
+
+.filter-chip {
+  flex: 0 0 auto;
+  padding: 0.7rem 1rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,0.08);
+  background: rgba(255,255,255,0.04);
+  color: rgba(246,241,241,0.8);
+  font-weight: 700;
+  font-size: 0.9rem;
+  transition: all 0.2s ease;
+}
+
+.filter-chip:hover { transform: translateY(-1px); border-color: rgba(209,31,42,0.4); color: #fff; }
+.filter-chip.active {
+  background: linear-gradient(135deg, var(--primary-color), #a11620);
+  border-color: transparent;
+  color: #fff;
+  box-shadow: 0 10px 24px rgba(209,31,42,0.25);
+}
+
+.menu-empty-state {
+  border: 1px dashed rgba(255,255,255,0.12);
+  background: rgba(255,255,255,0.03);
+  border-radius: 18px;
+}
+
 .section-block + .section-block { margin-top: 1.5rem; }
 
 .section-title {
@@ -165,7 +201,17 @@ html, body { height: 100%; font-family: 'Nunito', sans-serif; }
     <header class="flex items-center justify-between px-5 py-4 border-b" style="border-color:rgba(255,255,255,0.08); background:var(--surface-color);"><button onclick="showScreen('screen-welcome')" class="opacity-60 hover:opacity-100 transition"> <i data-lucide="arrow-left" style="width:24px;height:24px;"></i> </button>
       <h2 id="el-restaurant-header" class="font-bold text-lg flex items-center gap-2" style="font-family:'Nunito',sans-serif;"><img src="assets/logo-black-angus.jpg" alt="Logo" class="brand-logo-sm">Black Angus Hamburgueria</h2><button onclick="showScreen('screen-cart')" class="relative"> <i data-lucide="shopping-bag" style="width:24px;height:24px;"></i> <span id="cart-badge" class="absolute -top-2 -right-2 text-xs font-bold rounded-full w-5 h-5 flex items-center justify-center text-white" style="background:var(--primary-color); display:none;">0</span> </button>
     </header><!-- Categorias -->
-        <div class="px-4 py-3 text-sm opacity-70" style="background:var(--surface-color);">Escolha sua refeição nas seções abaixo.</div><!-- Grid de itens -->
+          <div class="px-4 py-3 text-sm opacity-70" style="background:var(--surface-color);">Escolha sua refeição nas seções abaixo.</div>
+          <div class="px-4 pb-3" style="background:var(--surface-color); border-bottom:1px solid rgba(255,255,255,0.08);">
+           <div class="filter-bar" id="menu-filters" aria-label="Filtros de comidas">
+            <button class="filter-chip active" data-filter="all" onclick="setMenuFilter('all')">Todos</button>
+            <button class="filter-chip" data-filter="carne" onclick="setMenuFilter('carne')">Carne</button>
+            <button class="filter-chip" data-filter="frango" onclick="setMenuFilter('frango')">Frango</button>
+            <button class="filter-chip" data-filter="acompanhamentos" onclick="setMenuFilter('acompanhamentos')">Acompanhamentos</button>
+            <button class="filter-chip" data-filter="sobremesas" onclick="setMenuFilter('sobremesas')">Sobremesas</button>
+            <button class="filter-chip" data-filter="bebidas" onclick="setMenuFilter('bebidas')">Bebidas</button>
+           </div>
+          </div><!-- Grid de itens -->
     <main class="flex-1 overflow-auto px-4 py-4">
       <div id="menu-sections"></div>
     </main>
@@ -302,6 +348,41 @@ const MENU = [
 
 const MENU_SECTIONS = ['Combo do dia', 'Hamburgueres', 'Combos', 'Pratos executivos', 'Entradas', 'Kids', 'Bebidas', 'Sobremesas'];
 
+const MENU_FILTERS = {
+  animalTerms: /(carne|frango|bacon|queijo|mussarela|cheddar|cream|creme|leite|manteiga|iogurte|sorvete|pudim|ovo|mel|requeij|calabresa|linguiça|angus|cupim|picanha|ancho|camarão|peixe|atum)/i,
+  all: {
+    label: 'Todos',
+    matches: () => true,
+  },
+  carne: {
+    label: 'Carne',
+    matches: (item) => {
+      const text = `${item.cat} ${item.name} ${item.desc}`.toLowerCase();
+      return /(carne|picanha|ancho|bife|cupim|linguiça|angus|bacon)/.test(text) && !/frango|vegetal/.test(text);
+    },
+  },
+  frango: {
+    label: 'Frango',
+    matches: (item) => /frango|coxinha/i.test(`${item.cat} ${item.name} ${item.desc}`),
+  },
+  acompanhamentos: {
+    label: 'Acompanhamentos',
+    matches: (item) => {
+      return item.cat === 'Entradas';
+    },
+  },
+  sobremesas: {
+    label: 'Sobremesas',
+    matches: (item) => item.cat === 'Sobremesas',
+  },
+  bebidas: {
+    label: 'Bebidas',
+    matches: (item) => item.cat === 'Bebidas',
+  },
+};
+
+let activeMenuFilter = 'all';
+
 const ITEM_PHOTOS = {
   'Ãgua com GÃ¡s': 'assets/fotos_extraidas/foto_056.jpg',
   'Ãgua sem GÃ¡s': 'assets/fotos_extraidas/foto_055.jpg',
@@ -385,11 +466,22 @@ function showScreen(id) {
   lucide.createIcons();
 }
 
+function setMenuFilter(filterKey) {
+  if (!MENU_FILTERS[filterKey]) return;
+  activeMenuFilter = filterKey;
+  document.querySelectorAll('[data-filter]').forEach(button => {
+    button.classList.toggle('active', button.dataset.filter === filterKey);
+  });
+  renderMenuSections();
+}
+
 // ===== MENU GRID =====
 function renderMenuSections() {
   const container = document.getElementById('menu-sections');
-  container.innerHTML = MENU_SECTIONS.map(section => {
-    const items = MENU.filter(item => item.cat === section);
+  const filter = MENU_FILTERS[activeMenuFilter] || MENU_FILTERS.all;
+  const sections = MENU_SECTIONS.map(section => {
+    const items = MENU.filter(item => item.cat === section && filter.matches(item));
+    if (items.length === 0) return '';
     return `<section class="section-block mb-6">
       <h3 class="section-title">${section}</h3>
       <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
@@ -417,7 +509,16 @@ function renderMenuSections() {
         }).join('')}
       </div>
     </section>`;
-  }).join('');
+  }).filter(Boolean).join('');
+
+  if (!sections) {
+    container.innerHTML = `<div class="menu-empty-state p-6 text-center">
+      <p class="text-lg font-bold mb-2">Nenhum item encontrado</p>
+      <p class="text-sm opacity-60">Tente outro filtro para ver opções diferentes do cardápio.</p>
+    </div>`;
+  } else {
+    container.innerHTML = sections;
+  }
   lucide.createIcons();
 }
 
